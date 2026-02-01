@@ -1,0 +1,623 @@
+/*
+=======================================
+RETRO AMERICAN FILM THEME - CORE STYLES
+Kevin Warsh Deep-Dive Project
+Theme: Once Upon a Time in America aesthetic
+Colors: Warm sepia tones, vintage gold, aged cream
+Typography: Fed/White House inspired (Georgia, Times New Roman)
+=======================================
+*/
+
+:root {
+    /* Vintage Film Color Palette */
+    --sepia-warm: #8B7355;
+    --sepia-brown: #704214;
+    --sepia-cream: #FFF8DC;
+    --sepia-gold: #DAA520;
+    --sepia-dark: #3E2723;
+    --warm-amber: #FFB74D;
+    --vintage-red: #8B4513;
+    --aged-cream: #F5E6D3;
+    --distant-blue: #4682B4;
+    --parchment-white: #F8F6E3;
+    --ink-brown: #4A3728;
+
+    /* Typography Colors */
+    --primary-text: #3D2B1F;
+    --secondary-text: #8B7355;
+    --accent-gold: #B8860B;
+    --highlight-bg: #FFF8DC;
+
+    /* Typography */
+    --heading-font: 'Bradley Hand', 'Apple Chancery', 'Courier New', 'Courier', monospace;
+    --body-font: Georgia, 'Times New Roman', serif;
+
+/* Import Google Fonts - Bradley Hand will load first, Apple Chancery as fallback */
+@import url('https://fonts.googleapis.com/css2?family=Bradley+Hand&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Apple+Chancery&display=swap');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--parchment-white);
+    background-image:
+        url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' result='noiseTurbulence'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0.06' in='noiseTurbulence'/%3E%3CfeBlend in='noiseTurbulence result' mode='multiply' in2='SourceGraphic'/%3E%3CfeGaussianBlur stdDeviation='0.5'/%3E%3C/feGaussianBlur%3E%3CfeBlend in='noiseTurbulence' SourceGraphic='blur' mode='screen' opacity='0.3'/%3E%3C/svg%3E%3C/filter%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3C/filt%3C/filt%3E%3C/filt%3E%3C/filt%3C/filt%3E%3C/filt%3C/filt%3E%3C/filt%3E%3C/filt%3C/filt%3E%3C/filt%3E%3C/filt%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3C/filt%3E%3C/filt%3E%3C/filt%3C/filt%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E%3C/filt%3E半透明羊皮纸纹理");
+    font-family: var(--body-font);
+    color: var(--primary-text);
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* Background texture overlay class */
+.background-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-color: var(--parchment-white);
+    opacity: 0.15;
+}
+
+.floating-bg {
+    background-image: url('../photo gallery/warsh_portrait.jpg');
+    opacity: 0.25;
+}
+
+/* =======================================
+   FLOATING BACKGROUND IMAGE EFFECT
+   ======================================= */
+
+.floating-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.3; /* Semi-transparent */
+    z-index: -1;
+    transition: opacity 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+.floating-bg.enhanced-transparency {
+    opacity: 0.15; /* More transparent on content pages */
+}
+
+/* =======================================
+   CONTAINER AND LAYOUT
+   ======================================= */
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 30px 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.container.with-fixed-header {
+    padding-top: 180px;
+}
+
+/* =======================================
+   FIXED HEADER AREA
+   ======================================= */
+
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, rgba(62, 43, 31, 0.98) 0%, rgba(40, 30, 20, 0.98) 100%);
+    padding: 30px;
+    z-index: 50;
+    text-align: center;
+    border-bottom: 2px solid var(--sepia-gold);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.fixed-header h1 {
+    font-family: var(--heading-font);
+    font-size: 52px;
+    color: var(--primary-text);
+    font-weight: bold;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.fixed-header .subtitle {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    color: var(--ink-brown);
+    font-style: italic;
+    margin: 8px 0 0 0;
+    letter-spacing: 1px;
+}
+
+/* =======================================
+   HEADER AND NAVIGATION
+   ======================================= */
+
+/* For pages with fixed header */
+header.page-header {
+    text-align: center;
+    padding: 120px 30px 60px;
+    margin: 0;
+    background: transparent;
+}
+
+/* Homepage hero section only */
+header.hero-header {
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 40px;
+    background: transparent;
+}
+
+h1 {
+    font-family: var(--heading-font);
+    font-size: 42px;
+    color: var(--primary-text);
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-family: var(--heading-font);
+    font-size: 18px;
+    color: var(--ink-brown);
+    font-style: italic;
+}
+
+h1 {
+    font-size: 42px;
+    color: var(--primary-text);
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0,0.1);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: var(--secondary-text);
+    font-style: italic;
+}
+
+/* Navigation Styles */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, rgba(62, 43, 31, 0.98) 0%, rgba(40, 30, 20, 0.98) 100%);
+    padding: 15px 30px;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    border-bottom: 2px solid var(--sepia-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .logo {
+    color: var(--sepia-cream);
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+}
+
+nav li a {
+    color: var(--sepia-cream);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 5px 10px;
+    border-radius: 3px;
+}
+
+nav li a:hover {
+    color: var(--warm-amber);
+    background: rgba(255,255,255,255,0.1);
+}
+
+/* =======================================
+   SECTIONS
+   ======================================= */
+
+section {
+    margin-bottom: 50px;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--aged-cream) 0%, var(--sepia-cream) 100%);
+    border-left: 4px solid var(--sepia-gold);
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 2;
+}
+
+h2 {
+    font-family: var(--heading-font);
+    font-size: 28px;
+    color: var(--accent-gold);
+    font-weight: bold;
+    margin: 30px auto 20px auto;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #DEB887;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+h3 {
+    font-size: 22px;
+    color: var(--secondary-text);
+    font-weight: bold;
+    margin: 25px 0 15px;
+}
+
+p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+strong {
+    color: var(--sepia-dark);
+    font-weight: bold;
+}
+
+.highlight {
+    background-color: var(--highlight-bg);
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+/* =======================================
+   BLOCKQUOTES AND SPECIAL ELEMENTS
+   ======================================= */
+
+blockquote {
+    background-color: var(--sepia-cream);
+    border-left: 5px solid var(--sepia-gold);
+    padding: 20px 25px;
+    margin: 25px 0;
+    font-style: italic;
+    font-size: 17px;
+    color: #5D4E37;
+}
+
+.quote-box {
+    background-color: var(--sepia-warm);
+    color: var(--sepia-cream);
+    padding: 25px;
+    border-radius: 5px;
+    margin: 20px 0;
+    font-style: italic;
+    font-size: 18px;
+    text-align: center;
+    border: 2px solid var(--sepia-gold);
+}
+
+/* =======================================
+   LISTS
+   ======================================= */
+
+ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+ul li {
+    margin-bottom: 12px;
+    padding-left: 25px;
+    position: relative;
+}
+
+ul li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    color: var(--sepia-gold);
+}
+
+/* =======================================
+   PHOTO GALLERY STYLES (HOMEPAGE)
+   ======================================= */
+
+.photo-gallery {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 20px 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+}
+
+.photo-gallery::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.gallery-item {
+    flex: 0 0 auto;
+    width: 400px;
+    height: 500px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.4) contrast(0.9) brightness(1.05) saturate(1.1);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(62, 43, 31, 0.9));
+    color: var(--sepia-cream);
+    padding: 15px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.gallery-hint {
+    text-align: center;
+    color: var(--secondary-text);
+    font-style: italic;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+/* =======================================
+   SPECIAL SECTIONS (Personality/Policy)
+   ======================================= */
+
+.strengths {
+    background-color: #F0FFF0;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border-left: 4px solid #228B22;
+}
+
+.weaknesses {
+    background-color: #FFF0F0;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border-left: 4px solid #8B0000;
+}
+
+.timeline-item {
+    margin-bottom: 25px;
+    padding-left: 30px;
+    border-left: 3px solid var(--accent-gold);
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "●";
+    position: absolute;
+    left: -8px;
+    top: 0;
+    color: var(--sepia-gold);
+    font-size: 20px;
+    background-color: var(--aged-cream);
+}
+
+.year {
+    font-weight: bold;
+    color: var(--accent-gold);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.anecdote {
+    background: linear-gradient(135deg, var(--sepia-cream) 0%, var(--aged-cream) 100%);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 2px solid #DEB887;
+}
+
+.anecdote-title {
+    font-weight: bold;
+    color: var(--accent-gold);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+/* =======================================
+   FOOTER
+   ======================================= */
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--secondary-text);
+    font-size: 14px;
+    border-top: 2px solid #DEB887;
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* =======================================
+   FILM GRAIN OVERLAY EFFECT
+   ======================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        45deg,
+        rgba(139, 115, 85, 0.03) 25%,
+        transparent 25%,
+        rgba(139, 115, 85, 0.03) 50%,
+        transparent 50%,
+        rgba(139, 115, 85, 0.03) 75%,
+        transparent 75%
+    );
+    background-size: 100px 100px;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* =======================================
+   RESPONSIVE DESIGN
+   ======================================= */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav li a {
+        font-size: 13px;
+        padding: 4px 8px;
+    }
+
+    .gallery-item {
+        width: 300px;
+        height: 400px;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-item {
+        width: 250px;
+        height: 350px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+/* =======================================
+   LINK STYLES
+   ======================================= */
+
+a {
+    color: var(--accent-gold);
+    text-decoration: underline;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--sepia-dark);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--accent-gold);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 2px solid var(--accent-gold);
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.back-link:hover {
+    background-color: var(--accent-gold);
+    color: var(--sepia-cream);
+}
+
+/* =======================================
+   UTILITY CLASSES
+   ======================================= */
+
+.center-text {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.section-link {
+    display: block;
+    margin: 20px 0;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--sepia-cream) 0%, var(--aged-cream) 100%);
+    border-left: 4px solid var(--accent-gold);
+    text-decoration: none;
+    color: var(--primary-text);
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.section-link:hover {
+    background-color: var(--sepia-cream);
+    transform: translateX(10px);
+    border-left-width: 6px;
+}

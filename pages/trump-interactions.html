@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Warsh: Trump Interactions</title>
+    <link rel="stylesheet" href="../codes/retro-theme.css">
+    <style>
+        /* Full-page vintage portrait background */
+        .portrait-background {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 95%;
+            max-width: 1400px;
+            height: 90vh;
+            background-image: url('../photo gallery/warsh_portrait.jpg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            z-index: -1;
+            pointer-events: none;
+            filter: sepia(0.3) contrast(1.1) brightness(0.85) saturate(0.9) hue-rotate(-10deg);
+            box-shadow: 
+                inset 0 0 150px rgba(62, 39, 35, 0.6),
+                0 0 100px rgba(139, 115, 85, 0.3);
+        }
+
+        /* Parchment vignette effect */
+        .parchment-vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(
+                ellipse at center,
+                transparent 50%,
+                rgba(62, 39, 35, 0.4) 85%,
+                rgba(62, 39, 35, 0.7) 100%
+            );
+        }
+
+        /* Page title styling with light colors */
+        .page-title-section {
+            margin-top: 80px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title-section h1 {
+            font-family: 'Bradley Hand', 'Apple Chancery', 'Courier New', monospace;
+            font-size: 42px;
+            color: #F5E6D3;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+            text-shadow: 
+                3px 3px 6px rgba(0, 0, 0, 0.7),
+                0 0 30px rgba(218, 165, 32, 0.4);
+            font-weight: bold;
+        }
+
+        .page-title-section .subtitle {
+            font-family: 'Bradley Hand', 'Apple Chancery', 'Courier New', monospace;
+            font-size: 20px;
+            color: #E8D4B8;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Content sections with dark translucent backgrounds */
+        .content-section {
+            background: linear-gradient(
+                135deg, 
+                rgba(62, 39, 35, 0.9) 0%, 
+                rgba(74, 55, 40, 0.92) 100%
+            );
+            border: 2px solid #8B7355;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .content-section h2 {
+            font-family: 'Bradley Hand', 'Apple Chancery', 'Courier New', monospace;
+            font-size: 28px;
+            color: #FFD700;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #B8860B;
+            padding-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-section h3 {
+            font-family: 'Bradley Hand', 'Apple Chancery', 'Courier New', monospace;
+            font-size: 22px;
+            color: #DAA520;
+            margin: 25px 0 15px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-section p,
+        .content-section li {
+            color: #E8D4B8;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-section strong {
+            color: #FFD700;
+        }
+
+        .content-section .highlight {
+            background-color: rgba(218, 165, 32, 0.2);
+            color: #FFD700;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        /* Timeline styling */
+        .timeline-item {
+            border-left-color: #DAA520;
+        }
+
+        .timeline-item::before {
+            color: #FFD700;
+        }
+
+        .year {
+            color: #FFD700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Quote box styling */
+        .quote-box {
+            background: linear-gradient(
+                135deg, 
+                rgba(139, 115, 85, 0.8) 0%, 
+                rgba(112, 66, 20, 0.85) 100%
+            );
+            color: #F5E6D3;
+            border: 2px solid #DAA520;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            color: #D4C4A8;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        footer strong {
+            color: #F5E6D3;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-texture"></div>
+    <div class="portrait-background"></div>
+    <div class="parchment-vignette"></div>
+
+    <nav>
+        <a href="../index.html" class="logo">KEVIN WARSH</a>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="personality.html">Personality</a></li>
+            <li><a href="policy.html">Policy</a></li>
+            <li><a href="trump-interactions.html" style="background: rgba(255,255,255,0.1);">Trump</a></li>
+            <li><a href="anecdotes.html">Anecdotes</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-title-section">
+        <h1>IV. Trump Interactions</h1>
+        <p class="subtitle">Complete timeline of relationship from Bush administration to current nomination</p>
+    </div>
+
+    <div class="container" style="padding-top: 20px;">
+        <section class="content-section">
+            <h2>Timeline of Relationship</h2>
+
+            <div class="timeline-item">
+                <div class="year">Background Connections</div>
+                <p>Warsh's father-in-law, Ronald Lauder (billionaire heir to Estée Lauder), has been a close friend and confidant of Trump since their youth. This family connection provided Warsh with an entry point into Trump's circle.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year">2017-2018 — Fed Chair Selection</div>
+                <p>Warsh was a leading contender for Federal Reserve Chair position during Trump's first term. Trump ultimately chose Jerome Powell instead. Warsh maintained his relationship with the administration despite being passed over.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year">2020 — White House Ceremony</div>
+                <p>Warsh was present in the East Room of the White House in January 2020 at a signing ceremony where President Trump praised him publicly.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year">2025 — Advisory Role</div>
+                <p>Warsh advised Trump's transition team and reportedly counseled the President against firing Jerome Powell prematurely, suggesting Powell should remain until his term ends in May 2026.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year">December 2025 — Final Interviews</div>
+                <p>Trump began final Fed chair interviews, starting with Kevin Warsh. The President reportedly conducted "litmus testing" on candidates' willingness to cut rates further.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="year">January 30, 2026 — Nomination</div>
+                <p>Trump announced Warsh's nomination to be the next Federal Reserve Chairman via social media. The two met in the Oval Office before the announcement. Trump called him <span class="highlight">"central casting"</span> and <span class="highlight">"the perfect candidate,"</span> stating he has known Warsh "for a long time."</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Relationship Dynamics</h2>
+            <ul>
+                <li><strong>Shared Interests:</strong> Both criticize Powell and current Fed's approach to inflation and monetary policy</li>
+                <li><strong>Ideological Tension:</strong> Warsh's historically hawkish stance contrasts with Trump's dovish preference for lower rates</li>
+                <li><strong>Strategic Alignment:</strong> Warsh's recent policy shift toward rate cuts aligns with Trump's demands</li>
+                <li><strong>Family Ties:</strong> The Lauder connection strengthens the personal bond between Warsh and Trump</li>
+                <li><strong>Pragmatic Partnership:</strong> Both appear willing to compromise for mutual benefit</li>
+                <li><strong>Independence Question:</strong> Warsh will face the challenge of balancing Trump's demands with Fed independence</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>Key Quotes from Trump</h2>
+            <div class="quote-box">
+                "He's central casting. The perfect candidate. I've known him for a long time."
+            </div>
+            <div class="quote-box">
+                "Kevin Warsh will be one of the GREAT Fed Chairmen"
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Research Sources</h2>
+            <p><strong>For detailed research on Trump interactions, see:</strong></p>
+            <ul>
+                <li><a href="../references/web-references.md#trump" target="_blank" style="color: #DAA520;">Trump Interaction References</a></li>
+                <li><a href="../photo gallery/image-sources.md#trump" target="_blank" style="color: #DAA520;">Related Photo Sources</a></li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>Kevin M. Warsh</strong> — Trump Interactions</p>
+        <p style="margin-top: 10px;"><a href="../index.html" class="back-link">← Back to Home</a></p>
+    </footer>
+</body>
+</html>
